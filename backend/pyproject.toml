@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "backend"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "balldontlie>=0.1.6",
+    "fastapi[all]>=0.116.1",
+    "fastf1>=3.6.1",
+    "httpx>=0.28.1",
+    "pydantic>=2.11.7",
+    "pytest>=8.4.2",
+    "python-mlb-statsapi>=0.5.26",
+    "uvicorn[standard]>=0.35.0",
+]
+
+[tool.setuptools]
+# Tell setuptools that our source code is under "src"
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+# Only look for packages under src/
+where = ["src"]
+# Explicitly include the "app" package (and any subpackages like app.*)
+include = ["app*"]
+
+
